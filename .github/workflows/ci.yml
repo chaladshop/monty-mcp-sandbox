@@ -1,0 +1,40 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit, red-team escape, runner, CLI & MCP tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+      - name: Run self-test and fail-closed example gates
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m monty_mcp_sandbox.cli self-test
+          python -m monty_mcp_sandbox.cli audit examples/good_analytics.py --json
+          python -m monty_mcp_sandbox.cli eval examples/good_analytics.py --json
+          python -m monty_mcp_sandbox.cli explain MS003
+          python -m monty_mcp_sandbox.cli scaffold-policy --profile strict > /tmp/strict_policy.json
+          python -m monty_mcp_sandbox.cli policy-check /tmp/strict_policy.json
+          if python -m monty_mcp_sandbox.cli audit examples/bad_escape.py; then
+            echo "ERROR: expected bad_escape.py to fail closed"
+            exit 1
+          fi
+          if python -m monty_mcp_sandbox.cli audit examples/bad_shell.sh --language shell; then
+            echo "ERROR: expected bad_shell.sh to fail closed"
+            exit 1
+          fi
+      - name: Verify stdio MCP JSON-RPC handshake
+        env:
+          PYTHONPATH: src
+        run: |
+          printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"ci","version":"1.0"}}}\n{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}\n' | python -m monty_mcp_sandbox.cli mcp

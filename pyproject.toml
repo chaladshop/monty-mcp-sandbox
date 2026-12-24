@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chaladshop-monty-mcp-sandbox"
+version = "1.0.0"
+description = "Fail-closed AST & capability sandbox, deterministic safe-eval runner & 5-tool stdio MCP server for untrusted AI code. Zero dependencies."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+authors = [{name = "Chaladshop AI Tools", email = "hello@chaladshop.store"}]
+keywords = ["sandbox", "mcp", "ai-agents", "security", "ast", "safe-eval", "monty", "sarif"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://www.chaladshop.store"
+Repository = "https://github.com/chaladshop/monty-mcp-sandbox"
+Issues = "https://github.com/chaladshop/monty-mcp-sandbox/issues"
+
+[project.scripts]
+chaladshop-monty-mcp-sandbox = "monty_mcp_sandbox.cli:main"
+monty-mcp-sandbox = "monty_mcp_sandbox.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

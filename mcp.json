@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "monty-mcp-sandbox": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "monty_mcp_sandbox.cli",
+        "mcp"
+      ],
+      "env": {
+        "PYTHONPATH": "src"
+      }
+    }
+  }
+}

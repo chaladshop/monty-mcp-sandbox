@@ -1,0 +1,18 @@
+{
+  "name": "monty-mcp-sandbox",
+  "version": "1.0.0",
+  "description": "Fail-closed AST & capability sandbox, deterministic safe-eval runner & 5-tool stdio MCP server for untrusted AI code.",
+  "mcpServers": {
+    "monty-mcp-sandbox": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "monty_mcp_sandbox.cli",
+        "mcp"
+      ],
+      "env": {
+        "PYTHONPATH": "src"
+      }
+    }
+  }
+}
