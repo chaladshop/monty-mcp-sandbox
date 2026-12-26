@@ -1,5 +1,9 @@
 # monty-mcp-sandbox
 
+[![monty-mcp-sandbox 28s HD demo](https://www.chaladshop.store/demos/media/demo-monty-mcp-sandbox.gif)](https://www.chaladshop.store/demos/media/demo-monty-mcp-sandbox.mp4)
+
+> **[Watch the 28-second 1280×720 HD demo (MP4) ↗](https://www.chaladshop.store/demos/media/demo-monty-mcp-sandbox.mp4)** · **[Threat Model](THREAT_MODEL.md)** · **[Live Hosted MCP](https://www.chaladshop.store/mcp/sandbox)**
+
 **Fail-closed AST & capability sandbox, deterministic safe-eval runner & 5-tool stdio MCP server for untrusted AI-generated Python and shell snippets.**
 
 Audit and execute LLM-generated code without Docker overhead, third-party dependencies, or host-secret exposure. Built with **Python >=3.11 stdlib only** — zero external dependencies, offline-first, zero telemetry, optional `pydantic-monty` backend hook, MIT licensed.
